@@ -1,0 +1,64 @@
+type User {
+  id: Int!
+  uuid: String!
+  username: String!
+  password: String!
+  phone: String!
+  gender: String!
+  age: Int!
+  unitId: Int
+  address: String
+  isEnable: Boolean!
+  unit: Unit
+  experiences: [Experience!]
+  skills: [Skill!]
+  files:[UserFile]
+}
+
+type PagedUserResult {
+  users: [User]!
+  total: Int!
+  page: Int!
+  pageSize: Int!
+}
+
+input CreateUserDto {
+  isEnable: Boolean
+  password: String!
+  username: String!
+  uuid: String!
+  phone: String!
+  address: String
+  gender: String
+  age: String
+  unitId: Int
+  skillIds:[Int]
+}
+
+input UpdateUserDto {
+  isEnable: Boolean
+  password: String
+  username: String
+  uuid: String
+  phone: String
+  address: String
+  gender: String
+  age: String
+  unitId: Int
+  skillIds:[Int]
+}
+
+extend type Query {
+  getUserByName(username: String!, page: Int, pageSize: Int): PagedUserResult!
+  getAllUser(page: Int, pageSize: Int): PagedUserResult!
+  getUserByUuid(uuid: String!, page: Int, pageSize: Int): PagedUserResult!
+}
+
+extend type Mutation {
+  createUser(createUserDto: CreateUserDto!): User!
+  updateUser(id: Int!, updateUserDto: UpdateUserDto!): User
+  deleteUser(id: Int!): Int
+  addSkillsToUser(userId: Int!, skillIds: [Int!]!): User! 
+  removeSkillsFromUser(userId: Int!, skillIds: [Int!]!): User! 
+  setUserSkills(userId: Int!, skillIds: [Int!]!): User! 
+}

@@ -1,0 +1,38 @@
+type Experience {
+  id: ID!
+  placeName: String!
+  address: String!
+  startDate: String!
+  endDate: String!
+  userId: Int!
+  user: User!
+}
+
+input CreateExperienceDto{
+  placeName: String!
+  address: String!
+  startDate: String!
+  endDate: String!
+  userId: Int!
+}
+
+input UpdateExperienceDto{
+  placeName: String
+  address: String
+  startDate: String
+  endDate: String
+  userId: Int!
+}
+
+extend type Query {
+  findAllExperience: [Experience!]!
+  findExperienceById(id: ID!): Experience
+  findExperienceByUserId(userId: ID!): [Experience!]!
+}
+
+extend type Mutation {
+  createExperience(input: CreateExperienceDto!): Experience!
+  updateExperience(id: ID!, input: UpdateExperienceDto!): Experience
+  deleteExperience(id: ID!): Boolean!
+  addExistingExperienceToUser(userId: ID!,  experienceId: ID!): User!
+}    

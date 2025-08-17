@@ -1,0 +1,25 @@
+type UserFile {
+  id: ID!
+  name: String!
+  size: Int!
+  type: String!
+  url: String!
+  uploadTime: DateTime!
+  userId: Int!
+}
+
+input CreateUserFileInput {
+  name: String!
+  type: String!
+  base64Content: String!
+  userId: Int!
+}
+
+extend type Query {
+  getUserFiles(userId: Int!): [UserFile!]!
+}
+
+extend type Mutation {
+  uploadUserFile(input: CreateUserFileInput!): UserFile!
+  deleteUserFile(fileId: String!, userId: Int!): Boolean!
+}

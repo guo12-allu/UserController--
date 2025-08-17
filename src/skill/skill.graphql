@@ -1,0 +1,33 @@
+type Skill {
+  id: ID!
+  name: String!
+  description: String
+  users: [User!]!
+}
+
+input CreateSkillDto {
+  name: String!
+  description: String
+  userIds: [Int!]
+}
+
+input UpdateSkillDto {
+  name: String
+  description: String
+  userIds: [Int!]
+}
+
+extend type Query {
+  getSkillsByUser(userId: Int!): [Skill!]!
+  getSkillById(id: Int!): Skill!
+  getAllSkills: [Skill]
+  usersBySkill(skillId: Int!): [User!]!
+}
+
+extend type Mutation {
+  createSkill(createSkillDto: CreateSkillDto!): Skill!
+  updateSkill(id: Int!, updateSkillDto: UpdateSkillDto!): Skill!
+  deleteSkill(id: Int!): Boolean!
+  addUserToSkill(skillId: ID!, userId: ID!): Skill!
+  removeUserFromSkill(skillId: ID!, userId: ID!): Skill!
+}

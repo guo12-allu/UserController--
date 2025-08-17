@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  uuid      String   @unique
+  username  String
+  password  String
+  phone     String
+  gender    String
+  age       String
+  address   String?
+  isEnable  Boolean  @default(true)
+  unit      Unit?    @relation(fields: [unitId], references: [id])
+  unitId    Int?
+  experiences Experience[]
+  skills     Skill[]
+  files     UserFile[]
+}
+
+model Unit {
+  id        Int      @id @default(autoincrement())
+  unitCode  String   @unique
+  unitName  String
+  createdAt DateTime @default(now()) 
+  users     User[] 
+}
+
+model Experience {
+  id          Int      @id @default(autoincrement())
+  placeName   String
+  address     String
+  startDate   String
+  endDate     String  
+  createdAt DateTime @default(now()) 
+  userId      Int      @map("user_id")
+  user        User     @relation(fields: [userId], references: [id],onDelete: Cascade)
+}
+
+model Skill {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  createdAt DateTime @default(now()) 
+  users       User[]
+}
+
+model UserFile {
+  id        String   @id @default(uuid())
+  name      String   
+  size      Int     
+  type      String   
+  url       String   
+  uploadTime DateTime @default(now()) 
+  userId    Int      
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId]) 
+}

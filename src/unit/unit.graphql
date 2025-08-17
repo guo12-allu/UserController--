@@ -1,0 +1,50 @@
+scalar Upload
+type ImportResult {
+  successCount: Int!
+  failed: [ImportFailure!]!
+  total: Int!
+}
+
+type ImportFailure {
+  data: JSON!
+  error: String!
+}
+
+scalar JSON
+type Unit {
+  id: ID!
+  unitCode: String!
+  unitName: String!
+  users: [User!]!
+}
+
+input CreateUnitDto {
+  unitCode: String!
+  unitName: String!
+  userIds: [Int!]
+}
+input FileUploadInput {
+  filename: String!
+  mimetype: String!
+  buffer: String!
+}
+input UpdateUnitDto {
+  unitCode: String
+  unitName: String
+  userIds: [Int!]
+}
+
+extend type Query {
+  findAllUnit: [Unit!]!
+  findOneUnit(id: ID!): Unit!
+}
+
+extend type Mutation {
+  createUnit(createUnitDto: CreateUnitDto!): Unit!
+  updateUnit(id: Int!, updateUnitDto: UpdateUnitDto!): Unit!
+  deleteUnit(id: Int!): Boolean!
+  addUserToUnit(unitId: Int!, userId: Int!): Unit!
+  removeUserFromUnit(unitId: Int!, userId: Int!): Unit!
+  importUnits(base64String: String!): ImportResult!
+  exportUnits(searchTerm: String): String!
+}
